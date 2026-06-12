@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vault Explorer｜老闆 Email 議題助理 PoC</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="vault-page">
+
+<header class="v-header">
+  <div class="v-h-left">
+    <a class="v-back" href="index.html">← 回展示頁</a>
+    <span class="v-h-title">靜態版 Obsidian Vault Explorer</span>
+    <span class="v-h-sub">PoC 實際產出・唯讀快照（2026-06-11）</span>
+  </div>
+  <div class="v-h-right">
+    <input type="search" id="v-search" placeholder="搜尋檔名與內文關鍵字…" autocomplete="off">
+    <button id="v-expand" class="v-tool" title="展開全部資料夾">全部展開</button>
+    <button id="v-collapse" class="v-tool" title="收合全部資料夾">全部收合</button>
+  </div>
+</header>
+
+<div class="v-body">
+  <aside class="v-tree-pane">
+    <div id="v-results" class="v-results" hidden></div>
+    <nav id="v-tree" class="v-tree" aria-label="Vault 資料夾樹"></nav>
+  </aside>
+  <main class="v-reader" id="v-reader" tabindex="0">
+    <!-- 內容由 vault.js 注入；預設為導覽頁 -->
+  </main>
+</div>
+
+<noscript><div style="padding:30px;font-family:sans-serif">此頁需要啟用 JavaScript（純本機執行，無網路連線需求）。</div></noscript>
+<script src="assets/vault-data.js"></script>
+<script src="assets/vault.js"></script>
+</body>
+</html>

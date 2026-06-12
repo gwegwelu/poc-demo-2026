@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老闆 Email 議題助理 PoC｜內部展示包</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+
+<!-- ================= 左側目錄 ================= -->
+<aside class="sidebar">
+  <div class="brand">
+    <div class="t1">老闆 Email 議題助理 PoC</div>
+    <div class="t2">內部展示包｜2026-06-11<br>離線版・僅供內部討論</div>
+  </div>
+  <nav id="toc">
+    <a href="vault.html" class="vault-entry top">▶ 開啟 Vault Explorer</a>
+    <a href="#s1">一、這次 PoC 要驗證什麼</a>
+    <a href="#s1b">二、回到 LLM Wiki 原始精神</a>
+    <a href="#s2">三、問題場景</a>
+    <a href="#s3">四、整體產品願景</a>
+    <a href="#s4">五、為什麼選授信案件</a>
+    <a href="#s5">六、已完成工作流總覽</a>
+    <a href="#s6">七、每一步做了什麼</a>
+    <a href="#s7">八、PoC 成果展示</a>
+    <a href="#s8">九、維護建議</a>
+    <a href="#s8b">十、證明了什麼、沒證明什麼</a>
+    <a href="#s9">十一、Topic Type 設計清單</a>
+    <a href="#s10">十二、議題地圖初始化（待驗證）</a>
+    <a href="#s11">十三、落地限制與解題</a>
+    <a href="#s12">十四、四種導入路線</a>
+    <a href="#s13">十五、下一階段要測什麼</a>
+    <a href="#s14">十六、結語</a>
+  </nav>
+  <div class="foot">PoC 案例：台積電 2026 授信評估案<br>（高複雜度壓力測試，非正式授信系統）</div>
+</aside>
+
+<!-- ================= 主內容 ================= -->
+<div class="main">
+
+<!-- ====== 一、開場 ====== -->
+<header class="hero" id="s1">
+  <div class="hero-inner">
+    <span class="kicker">PROOF OF CONCEPT・內部展示</span>
+    <h1>老闆 Email 議題助理 PoC</h1>
+    <p class="sub">不是摘要單封信，而是把分散資料沉澱成<b>可追溯、可更新、可輸出</b>的決策議題記憶。</p>
+    <div class="hero-actions">
+      <a class="hero-btn" href="vault.html">📂 開啟 Vault Explorer — 瀏覽本輪實際產出的知識庫</a>
+      <span class="hero-btn-hint">38 份 Markdown・15 個原始檔・可離線自行探索</span>
+    </div>
+    <div class="meta">產出日期：2026-06-11｜資料來源：Executive Decision Wiki Lab（Obsidian Vault）｜完全離線，無外部資源</div>
+  </div>
+</header>
+
+<div class="content">
+
+<section>
+  <span class="sec-label">SECTION 01</span>
+  <h2>這次 PoC 真正要驗證什麼</h2>
+  <hr class="sec-divider">
+  <div class="cards c2">
+    <div class="card accent-top">
+      <div class="c-title">最終目標（願景）</div>
+      <div class="c-body">一個<b>多用途的老闆議題助理</b>：能從 email、附件、會議資料、補件回覆中，把各種管理議題（授信案件、資本支出、專案治理、風險事件……）持續沉澱成有記憶、有來源、有待辦的議題頁，並在老闆需要時輸出摘要與會前提問。</div>
+    </div>
+    <div class="card accent-top">
+      <div class="c-title">本次不是什麼</div>
+      <div class="c-body">本次<b>不是要做正式授信系統</b>，也不是 AI 徵信報告或 AI 審貸工具。授信案件只是被選來做壓力測試的「其中一種 Topic」，用它驗證底層資料鏈是否站得住。</div>
+    </div>
+    <div class="card">
+      <div class="c-title"><span class="tag ok">本輪已驗證</span>　階段 3：穩定 Topic 處理期</div>
+      <div class="c-body">當某個 Topic <b>已經成熟</b>之後，AI 能否完成「<b>沉澱、編譯、追溯、輸出、維護建議</b>」這一整段：Raw 原始資料 → Source Notes → Topic Wiki → 主管輸出 → 維護建議，且每個數字都能追回原始檔。</div>
+    </div>
+    <div class="card">
+      <div class="c-title"><span class="tag todo">本輪尚未驗證</span>　階段 1、2：累積與長出 Topic</div>
+      <div class="c-body">Topic <b>成形之前</b>的那一段：未整理的 email 與附件如何先被粗分類累積、AI 如何協助從中發現實體與議題、人如何確認與命名，讓 Topic 逐步長出來。這是下一階段的討論與測試重點（見第二、十五節）。</div>
+    </div>
+  </div>
+  <p class="note">選擇授信案件作為測試案例的原因：它是高度結構化的成熟 Topic Type，具備多來源、多數字、多風險、多待確認事項，且最終需要主管會前摘要與提問——是對「階段 3」最嚴格的壓力測試（詳見第五節）。</p>
+</section>
+
+<!-- ====== 二、回到 LLM Wiki 原始精神（三階段演化） ====== -->
+<section id="s1b">
+  <span class="sec-label">SECTION 02</span>
+  <h2>回到 LLM Wiki 原始精神：Topic 不是一開始就被設計好，而是逐步長出來</h2>
+  <hr class="sec-divider">
+  <div class="cards c2">
+    <div class="card accent-top">
+      <div class="c-title">最終目標不變</div>
+      <div class="c-body">本系統的最終目標仍然是<b>多用途老闆 Email 議題助理</b>。但真正落地時，<b>不一定一開始就知道老闆有哪些議題</b>，也不一定知道每種議題應該怎麼存、怎麼呈現。</div>
+    </div>
+    <div class="card accent-top">
+      <div class="c-title">更合理的演化流程</div>
+      <div class="c-body">先<b>累積原始資料與粗分類</b>，再由 <b>AI 協助發現</b> Entity、Topic、分類規則與資料結構，<b>最後才形成穩定的 Topic Type</b>——固定頁組、固定處理方式、固定輸出格式都是長出來的，不是預先設計好的。</div>
+    </div>
+  </div>
+  <div class="alert blue">
+    <div class="a-title">本輪授信 PoC 在三階段中的位置</div>
+    <div class="a-body">本輪授信 PoC <b>不是完整的老闆 Email 助理</b>，而是先驗證：<b>當某個 Topic 已經成熟後，AI 能否把資料編譯成可追溯的 Topic Wiki 與主管輸出</b>——也就是下圖的「階段 3」。</div>
+  </div>
+
+  <h3>三階段演化流程</h3>
+  <div class="legend">
+    <span><span class="sw done"></span>本輪已驗證</span>
+    <span><span class="sw todo"></span>本輪未驗證／僅部分初步驗證（虛線框）</span>
+  </div>
+  <div class="flow">
+    <div class="step"><b>Email／附件<br>會議資料</b><div class="s-sub">資訊持續湧入</div></div>
+    <div class="arrow">→</div>
+    <div class="step todo"><b>階段 1<br>原始累積期</b><div class="s-sub">粗分類・先存下來<br>未驗證</div></div>
+    <div class="arrow">→</div>
+    <div class="step todo"><b>階段 2<br>AI 輔助整理期</b><div class="s-sub">長出 Entity 與 Topic<br>僅維護建議初步驗證</div></div>
+    <div class="arrow">→</div>
+    <div class="step done"><b>階段 3<br>穩定 Topic 處理期</b><div class="s-sub">固定頁組與輸出<br>本輪已驗證</div></div>
+    <div class="arrow">→</div>
+    <div class="step done"><b>主管摘要／會議提問<br>待確認事項／維護建議</b><div class="s-sub">主管輸出</div></div>
+  </div>
+
+  <h3>三階段對照表</h3>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr>
+      <th style="width:12%">階段</th>
+      <th style="width:19%">當時狀態</th>
+      <th style="width:19%">人可能要做什麼</th>
+      <th style="width:21%">AI 可以做什麼</th>
+      <th style="width:17%">主要產物</th>
+      <th style="width:12%">本輪是否已驗證</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td><b>階段 1<br>原始累積期</b></td>
+        <td>沒有明確 Topic，只有 email、附件、會議資料、原始資料與粗分類</td>
+        <td>先保存資料、粗分類、標記來源、補充基本脈絡</td>
+        <td>摘要、初步標籤、抽取人名／公司／系統／議題候選、提醒可能值得沉澱的內容</td>
+        <td>Raw、Inbox Notes、初步來源筆記、粗分類規則</td>
+        <td><span class="tag todo">未驗證</span></td>
+      </tr>
+      <tr>
+        <td><b>階段 2<br>AI 輔助整理期</b></td>
+        <td>資料累積後開始浮現重複議題、實體、關係人、事件與待追事項</td>
+        <td>確認 AI 建議、合併重複議題、拆分混合議題、決定哪些值得沉澱</td>
+        <td>建議 Entity、建議 Topic、建議分類規則、建議資料夾或頁面結構、指出缺漏與歧義</td>
+        <td>Topic Map、Entity 清單、Maintenance Suggestions、初步 Topic</td>
+        <td><span class="tag todo">部分初步驗證</span><br><span style="font-size:.74rem">維護建議已展示此能力，但尚未真正測 email 累積到 Topic 的過程</span></td>
+      </tr>
+      <tr>
+        <td><b>階段 3<br>穩定 Topic 處理期</b></td>
+        <td>議題邊界清楚，Topic Type 明確，已可定義固定頁組與輸出方式</td>
+        <td>提供資料、確認衝突、審核輸出、做決策</td>
+        <td>Raw → Source Notes → Topic Wiki → Outputs → Maintenance 全鏈編譯</td>
+        <td>Topic Wiki、主管摘要、會議提問、待確認事項、來源索引、維護建議</td>
+        <td><span class="tag ok">已驗證</span><br><span style="font-size:.74rem">本輪台積電授信 PoC 即為此階段壓力測試</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ====== 二、問題場景 ====== -->
+<section id="s2">
+  <span class="sec-label">SECTION 03</span>
+  <h2>問題場景：老闆的議題記憶為什麼會散掉</h2>
+  <hr class="sec-divider">
+  <p class="sec-intro">老闆每天的資訊從七個以上的管道湧入，每個管道都只帶著議題的「一個碎片」。碎片留在信箱與會議室，議題的全貌只存在老闆腦中——而腦中的記憶會散掉。</p>
+  <h3>資訊來源</h3>
+  <div class="cards c4">
+    <div class="card mini"><div class="c-title">Email</div><div class="c-body">每日大量往來信件</div></div>
+    <div class="card mini"><div class="c-title">附件</div><div class="c-body">報告、財報、簡報、合約</div></div>
+    <div class="card mini"><div class="c-title">會議資料</div><div class="c-body">議程、紀錄、簡報</div></div>
+    <div class="card mini"><div class="c-title">補件回覆</div><div class="c-body">追了三次才回來的數字</div></div>
+    <div class="card mini"><div class="c-title">主管交辦</div><div class="c-body">口頭指示、便條、轉述</div></div>
+    <div class="card mini"><div class="c-title">跨單位往來</div><div class="c-body">CC 串、協調信、簽呈</div></div>
+    <div class="card mini"><div class="c-title">新聞與外部資料</div><div class="c-body">產業報告、媒體報導</div></div>
+    <div class="card mini" style="border-style:dashed"><div class="c-title">……持續增加</div><div class="c-body">Teams、簡訊、電話</div></div>
+  </div>
+  <h3>核心痛點：老闆與幕僚每天在問的問題</h3>
+  <div class="cards c2">
+    <div class="pain"><div class="q">「某件事目前進展到哪？」</div></div>
+    <div class="pain"><div class="q">「上次我問了什麼？對方答了沒？」</div></div>
+    <div class="pain"><div class="q">「對方有沒有回覆？補件來了沒？」</div></div>
+    <div class="pain"><div class="q">「哪些資料互相矛盾？該信哪個？」</div></div>
+    <div class="pain"><div class="q">「哪些事項還要追？誰該追？」</div></div>
+    <div class="pain"><div class="q">「下次開會前，我最該看什麼、問什麼？」</div></div>
+  </div>
+  <p>這些問題的共同點：答案都不在「某一封信」裡，而在<b>跨來源、跨時間的議題記憶</b>裡。單封信摘要解決不了，需要的是議題層級的沉澱機制。</p>
+</section>
+
+<!-- ====== 三、整體產品願景 ====== -->
+<section id="s3">
+  <span class="sec-label">SECTION 04</span>
+  <h2>整體產品願景：從 Email 到 Topic，再到主管輸出</h2>
+  <hr class="sec-divider">
+  <p class="sec-intro">下圖是<b>議題成熟之後</b>的完整資料流（八層）。對照第二節的三階段視角：<b>前兩層</b>（議題盤點與歸類）屬於階段 1～2——Topic 還在長出來的過程，本輪未驗證；<b>後六層</b>（Raw 之後）屬於階段 3——Topic 已成熟後的標準處理，本輪已實際跑通。</p>
+  <div class="legend">
+    <span><span class="sw done"></span>本輪已驗證</span>
+    <span><span class="sw todo"></span>下一階段待驗證（虛線框）</span>
+  </div>
+  <div class="flow">
+    <div class="step"><b>Email／附件<br>會議資料</b><div class="s-sub">資訊入口</div></div>
+    <div class="arrow">→</div>
+    <div class="step todo"><b>議題盤點與<br>Topic Map 初始化</b><div class="s-sub">待驗證</div></div>
+    <div class="arrow">→</div>
+    <div class="step todo"><b>Email-to-Topic<br>歸類與更新</b><div class="s-sub">待驗證（含幕僚確認）</div></div>
+    <div class="arrow">→</div>
+    <div class="step done"><b>Raw<br>原始資料層</b><div class="s-sub">證據保全・唯讀</div></div>
+    <div class="arrow">→</div>
+    <div class="step done"><b>Source Notes<br>來源筆記層</b><div class="s-sub">逐件結構化</div></div>
+  </div>
+  <div class="flow">
+    <div class="step done"><b>Topic Wiki<br>議題記憶層</b><div class="s-sub">00～09 議題頁組</div></div>
+    <div class="arrow">→</div>
+    <div class="step done"><b>Outputs<br>主管輸出層</b><div class="s-sub">摘要／會議提問／待確認</div></div>
+    <div class="arrow">→</div>
+    <div class="step done"><b>展示包</b><div class="s-sub">本頁面</div></div>
+    <div class="arrow">→</div>
+    <div class="step done"><b>Maintenance<br>維護建議層</b><div class="s-sub">知識庫自我精進</div></div>
+  </div>
+  <div class="alert blue">
+    <div class="a-title">一句話讀懂這張圖</div>
+    <div class="a-body">本輪驗證了<b>「資料進入 Topic 之後」</b>的完整資料鏈（綠色實線六層＝<b>階段 3</b>）；下一階段要驗證<b>「Topic 如何長出來」</b>（橘色虛線兩層＝<b>階段 1～2</b>：粗分類累積 → AI 建議 Entity／Topic／分類規則 → 人確認命名 → Topic 逐步穩定）。注意：「Topic Map 初始化」只是階段 1～2 的<b>其中一種做法</b>（由規劃人員先盤點，見第十四節路線 C）；另一種做法是讓 Topic 自然養成（路線 A／B）。</div>
+  </div>
+</section>
+
+<!-- ====== 四、為什麼選授信案件 ====== -->
+<section id="s4">
+  <span class="sec-label">SECTION 05</span>
+  <h2>本次 PoC 為什麼選授信案件</h2>
+  <hr class="sec-divider">
+  <p class="sec-intro">本次不是要做正式授信系統，而是把授信案件當成<b>高複雜度壓力測試</b>：如果資料鏈撐得住授信案件，就撐得住大多數管理議題。</p>
+  <div class="cards c3">
+    <div class="card"><div class="c-title">多來源</div><div class="c-body">年報、財報（查核／核閱）、新聞、產業研究——四種性質、可信度各異的來源同時進場。</div></div>
+    <div class="card"><div class="c-title">多數字</div><div class="c-body">財務數據、資本支出、現金流、市占率——數字必須保留期間、單位、口徑，錯一個就失真。</div></div>
+    <div class="card"><div class="c-title">多風險</div><div class="c-body">產業循環、法務訴訟、地緣政治、客戶集中——風險彼此疊加，不能只列清單。</div></div>
+    <div class="card"><div class="c-title">需要追溯</div><div class="c-body">每個數字與判斷都要能往回點到 Source Note，再回到原始 PDF／HTML。</div></div>
+    <div class="card"><div class="c-title">需要會前準備</div><div class="c-body">最終要產出主管摘要與會議提問單——輸出品質直接可被檢驗。</div></div>
+    <div class="card" style="border-style:dashed"><div class="c-title">只是其中一種 Topic Type</div><div class="c-body">授信案件用來驗證<b>底層資料鏈</b>；換成資本支出、重大專案等主題時，頁組與模板需另行設計（見第十一節）。</div></div>
+  </div>
+  <div class="alert green">
+    <div class="a-title">用三階段語言重述：這是「階段 3」的壓力測試</div>
+    <div class="a-body">授信案件是<b>高度結構化、資料來源明確、主管輸出需求清楚的成熟 Topic Type</b>——議題邊界、頁組、輸出格式都可以事先定義，因此它適合作為<b>階段 3（穩定 Topic 處理期）</b>的壓力測試。但它<b>不能代表完整的老闆 Email 助理</b>：完整系統還需要驗證階段 1 與階段 2——如何從未整理的 email 與附件中，逐步長出 Topic。</div>
+  </div>
+</section>
+
+<!-- ====== 五、已完成工作流總覽 ====== -->
+<section id="s5">
+  <span class="sec-label">SECTION 06</span>
+  <h2>本次已完成工作流總覽</h2>
+  <hr class="sec-divider">
+  <p class="sec-intro">PoC 資料鏈總覽：從 15 個分散的原始檔，到主管可直接使用的輸出，全程單向沉澱、層層可追溯。</p>
+  <div class="flow">
+    <div class="step done"><b>15 份原始資料</b><div class="s-sub">年報 1・財報 3<br>新聞 7・產業 4</div></div>
+    <div class="arrow">→</div>
+    <div class="step done"><b>15 份 Source Notes</b><div class="s-sub">一檔一筆記<br>含可信度與解析限制</div></div>
+    <div class="arrow">→</div>
+    <div class="step done"><b>10 頁 Topic Wiki</b><div class="s-sub">議題首頁～來源索引<br>00～09 頁組</div></div>
+    <div class="arrow">→</div>
+    <div class="step done"><b>2 份 Outputs</b><div class="s-sub">主管摘要<br>會議提問單（22 題）</div></div>
+    <div class="arrow">→</div>
+    <div class="step done"><b>1 份展示包</b><div class="s-sub">本頁面</div></div>
+    <div class="arrow">→</div>
+    <div class="step done"><b>1 份維護建議</b><div class="s-sub">Entity／連結／結構<br>下一輪工作清單</div></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">15</div><div class="l">原始檔（PDF／HTML）</div></div>
+    <div class="stat"><div class="n">15</div><div class="l">Source Notes</div></div>
+    <div class="stat"><div class="n">10</div><div class="l">Topic Wiki 頁面</div></div>
+    <div class="stat"><div class="n">22</div><div class="l">會議提問（含 Top 5）</div></div>
+    <div class="stat"><div class="n">6</div><div class="l">承作邏輯依賴假設</div></div>
+    <div class="stat"><div class="n">2</div><div class="l">AI 抓出的重大資料衝突</div></div>
+  </div>
+</section>
+
+<!-- ====== 六、每一步做了什麼 ====== -->
+<section id="s6">
+  <span class="sec-label">SECTION 07</span>
+  <h2>每一步做了什麼，以及它在整體專案代表什麼</h2>
+  <hr class="sec-divider">
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr>
+      <th style="width:11%">步驟</th>
+      <th style="width:22%">本次實際做法</th>
+      <th style="width:17%">產出成果</th>
+      <th style="width:25%">在未來老闆助理中代表什麼</th>
+      <th style="width:25%">主要限制／注意事項</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td><b>1. Raw<br>原始資料層</b></td>
+        <td>蒐集年報、財報、新聞、產業資料共 15 檔，依類別歸檔，全程唯讀、不修改、不搬移。</td>
+        <td>15 個原始 PDF／HTML（證據保全）</td>
+        <td>未來 email 附件、會議資料、補件回覆進入系統後的「原始資料區」——所有結論的最終證據。</td>
+        <td>Raw 不能直接等於知識：必須保留原始證據，但<b>不能直接成為主管閱讀介面</b>，也不能讓 AI 從 Raw 直接跳到結論。</td>
+      </tr>
+      <tr>
+        <td><b>2. Source Notes<br>來源筆記層</b></td>
+        <td>每個原始檔產出一份結構化筆記：摘要、授信相關重點、正反訊號、可引用原文、解析限制；逐條標記【事實】／【推論】。</td>
+        <td>15 份 Source Notes</td>
+        <td>從 Raw 到知識的<b>中介層</b>：每個來源先被獨立、誠實地讀過一次，記下「它說了什麼、多可信、哪裡沒讀到」。</td>
+        <td>核心目的是<b>避免 AI 直接從原始資料跳到結論</b>；解析失敗也要建筆記並標「需人工補充」，不能假裝讀懂。</td>
+      </tr>
+      <tr>
+        <td><b>3. Topic Wiki<br>議題記憶層</b></td>
+        <td>只依據 Source Notes 編譯 00～09 十頁：議題首頁、案件摘要、承作邏輯、財務、產業、新聞事件、風險假設、待確認、會議提問、來源索引。</td>
+        <td>10 頁 Topic Wiki</td>
+        <td>一個議題的<b>長期記憶</b>：進展、矛盾、待辦、上次問了什麼，都沉澱在這裡，隨新資料增量更新而非重寫。</td>
+        <td>不同 Topic Type 需要不同頁組，<b>不應全部套用授信格式</b>（見第十一節）；來源衝突只標註、不擅自挑邊。</td>
+      </tr>
+      <tr>
+        <td><b>4. Outputs<br>主管輸出層</b></td>
+        <td>從 Topic Wiki 萃取產出主管摘要（3 分鐘速讀）與會議提問單（22 題、Top 5），不含承作建議與授信條件。</td>
+        <td>2 份 Outputs</td>
+        <td>老闆<b>真正會看的東西</b>：摘要、該追問什麼、哪些待確認、想深究時往下鑽到來源。</td>
+        <td><b>老闆不應維護 Wiki</b>——只看摘要、追問、待確認與來源下鑽；輸出必須帶著使用限制與資料時點。</td>
+      </tr>
+      <tr>
+        <td><b>5. Maintenance<br>維護建議層</b></td>
+        <td>AI 體檢整個知識庫：建議新增哪些實體、補哪些連結、哪些 Topic 該拆分、哪些結構有隱患，分級列出下一輪工作清單。</td>
+        <td>1 份維護建議</td>
+        <td>系統會<b>提醒自己怎麼變得更好</b>：實體、連結、Topic 邊界、資料結構的演進建議。</td>
+        <td>LLM Wiki <b>不是一次性報告，而是需要持續維護的知識系統</b>；維護建議只提案，修改需人工核可。</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ====== 七、PoC 成果展示 ====== -->
+<section id="s7">
+  <span class="sec-label">SECTION 08</span>
+  <h2>本次 PoC 成果展示</h2>
+  <hr class="sec-divider">
+  <p class="sec-intro">以下內容全部萃取自實際產出的 Markdown 檔案（主管摘要、會議提問單、風險假設頁、待確認事項頁、來源索引頁），非為本展示另行撰寫。標記說明：<span class="tag fact">事實</span>＝有來源支持、<span class="tag infer">推論</span>＝由事實推導、<span class="tag confirm">待確認</span>＝需人工確認。</p>
+
+  <h3>A. 主管 3 分鐘速讀摘要</h3>
+  <div class="pull">本案一句話：全球晶圓代工龍頭，淨現金、低槓桿、現金流極強（2025 營收 3.81 兆元 +31.6%、毛利率 60%）；承作邏輯的地基是 AI/HPC 需求持續，主要疑慮為客戶集中度上升、鉅額資本支出，以及 2026 年內就會落地的事件風險（ITC 專利訴訟終裁、南京廠出口許可到期）。</div>
+  <div class="cards c2">
+    <div class="card">
+      <div class="c-title">主要支持因素</div>
+      <div class="c-body"><ul class="plain">
+        <li><span class="tag fact">事實</span> 財務結構極強：2026Q1 現金 3.04 兆 vs 有息負債約 1.06 兆，大幅淨現金；FY2025 查核無保留意見。</li>
+        <li><span class="tag fact">事實</span> 產業地位近壟斷：先進製程市占 73%（IDC 預估）、CoWoS 供不應求；兩研究機構同向預估 2026 雙位數成長。</li>
+        <li><span class="tag fact">事實</span> 政策與擴產支持：南科 50 年地上權＋中央重大投資認定；美國最高 66 億美元補助＋50 億美元貸款協議。</li>
+        <li><span class="tag infer">推論</span> 管理層對 2030 成長能見度表達高度信心，與大規模資本支出決策互相呼應。</li>
+      </ul></div>
+    </div>
+    <div class="card">
+      <div class="c-title">主要風險與疑慮</div>
+      <div class="c-body"><ul class="plain">
+        <li><span class="tag infer">推論</span> 成長動能單一依賴 AI/HPC ＋ 客戶集中疊加（前十大 78%、CoWoS 輝達一家占 57%）。</li>
+        <li><span class="tag fact">事實</span> 事件風險時點就在眼前：ITC 終裁（2026-10）、南京廠許可到期（約 2026 年底）。</li>
+        <li><span class="tag fact">事實</span> 資本支出鉅大攀升；母公司增資＋背書保證海外子公司逾 1.4 兆（仟元計）。</li>
+        <li><span class="tag fact">事實</span> 匯率敏感（美元貶 1% → 營業利益率 −0.3pp）、台灣地震損失反覆發生。</li>
+        <li><span class="tag fact">事實</span> 出口管制長期化、範圍持續擴大（已及於封測）。</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="c-title">最值得會前追問的 5 件事（摘要版）</div>
+    <div class="c-body"><ul class="plain">
+      <li>① ITC 訴訟的真實案件結構（⚠ 來源矛盾＋時點最近）</li>
+      <li>② 2026 年資本支出正式數字與資金來源（⚠ 口徑衝突未解）</li>
+      <li>③ AI 需求反轉情境的現金流敏感度（承作邏輯地基）</li>
+      <li>④ 最大客戶身分與訂單能見度（集中度 78% 且上升、年報未具名）</li>
+      <li>⑤ 母公司對海外子公司的資金承諾上限與債權順位</li>
+    </ul></div>
+  </div>
+  <div class="alert blue" style="margin-top:14px">
+    <div class="a-title">使用限制（原文照列）</div>
+    <div class="a-body"><ul class="plain">
+      <li>本摘要由 AI 依 Source Notes → Topic Wiki 逐層編譯，未使用模型記憶補充案件事實，每個數字可追溯至原始檔。</li>
+      <li><b>不得直接作為授信決策文件</b>：財報數字為掃描影像判讀（複核前屬暫定）、兩項來源衝突未裁決。</li>
+      <li>依規則不提供承作建議、不提出額度／利率／期間／擔保條件。</li>
+      <li>資料時點止於 2026-06-11；研究機構預估有時效性，且屬「機構如此預估」性質。</li>
+    </ul></div>
+  </div>
+
+  <h3>B. Top 5 會議提問</h3>
+  <div class="qcard hot">
+    <span class="q-no">Q1・必問</span>
+    <div class="q-text">ITC 專利訴訟目前到底還有幾案繫屬？財報揭露 Marlin 已撤回兩件調查，但新聞報導案件仍在審理且 10 月終裁——兩者如何對應？若終裁不利，受影響晶片占對美出貨比重？是否已提列準備金？</div>
+    <div class="q-meta"><b>提問原因：</b>本輪最重要來源矛盾之一；終裁時點落在授信存續期間內，北美營收占 75–76%。<br><b>對應：</b>風險假設 5｜⚠ 來源衝突 #2｜資料缺口（案號、準備金、影響範圍）</div>
+  </div>
+  <div class="qcard hot">
+    <span class="q-no">Q2・必問</span>
+    <div class="q-text">2026 年資本支出的正式指引是多少？股東會流傳的 520–560 億美元、董事會核准的 449.6 億美元資本預算、年報的 2.23 兆元與財報現金流量表的 1.27 兆元——口徑如何對應？</div>
+    <div class="q-meta"><b>提問原因：</b>本輪最重要來源矛盾之二；capex 是現金流推估與融資需求判斷的核心變數，目前數字無法對齊。<br><b>對應：</b>風險假設 2｜⚠ 來源衝突 #1｜資料缺口（正式 capex 指引與資金來源結構）</div>
+  </div>
+  <div class="qcard">
+    <span class="q-no">Q3</span>
+    <div class="q-text">若 AI/HPC 需求在授信期間內反轉，公司的產能利用率與毛利率敏感度為何？非 AI 終端市場展望平淡之下，現金流推估還有多少安全邊際？</div>
+    <div class="q-meta"><b>提問原因：</b>整個承作邏輯的地基假設；年報自述高固定成本結構下需求不如預期時獲利率將受顯著影響。<br><b>對應：</b>風險假設 1｜風險「成長動能單一依賴 AI」</div>
+  </div>
+  <div class="qcard">
+    <span class="q-no">Q4</span>
+    <div class="q-text">最大客戶與第二大客戶是誰？2026–2027 訂單能見度如何？有無長約或預付款保障？</div>
+    <div class="q-meta"><b>提問原因：</b>前十大客戶占營收 78% 且逐年上升、最大客戶 19%、CoWoS 輝達占 57%；年報未具名，無從評估單一客戶風險。<br><b>對應：</b>風險假設 3｜資料缺口（客戶身分與訂單展望）</div>
+  </div>
+  <div class="qcard">
+    <span class="q-no">Q5</span>
+    <div class="q-text">母公司對海外子公司的增資與背書保證（2025 年合計逾 1.4 兆，仟元計）後續上限為何？本行債權與既有背書保證的順位關係如何安排？</div>
+    <div class="q-meta"><b>提問原因：</b>母公司個體自由現金流大部分被股利＋子公司增資吸收；表外承諾使實質曝險高於帳面負債。<br><b>對應：</b>風險假設 2、6｜資料缺口（背書保證上限計畫）</div>
+  </div>
+
+  <h3>C. 風險假設：不是風險清單，而是「承作邏輯依賴什麼」</h3>
+  <p>一般風險清單只回答「有哪些風險」；本系統的風險假設頁回答「<b>這個案子的邏輯靠哪些假設撐著、每個假設現在站不站得住</b>」。每個假設固定包含七個欄位，舉假設 1 為例：</p>
+  <div class="hypo">
+    <div class="h-title">假設 1：AI/HPC 需求循環在授信存續期間內持續強勁（範例展開）</div>
+    <dl>
+      <dt>假設內容</dt><dd>AI 伺服器與資料中心投資持續成長，支撐先進製程營收與 60% 以上毛利率。</dd>
+      <dt>支持證據</dt><dd><span class="tag fact">事實</span> HPC 占 2025 營收 58%、2026Q1 毛利率 66%；IDC 預估 2026 代工產值 +20%、DIGITIMES +23.5%；CoWoS 供不應求；管理層對 2030 有「相當大的信心」。</dd>
+      <dt>反向訊號</dt><dd><span class="tag fact">事實</span> 非 AI 終端市場展望平淡；魏哲家坦言「沒有辦法完全看到未來所有應用」。<span class="tag infer">推論</span> 成長動能來源單一本身即是集中風險。</dd>
+      <dt>目前可信度</dt><dd><span class="tag infer">推論</span> 高（多來源同向、含已實現之 Q1 數字），但屬循環性假設，能見度隨期間拉長遞減。</dd>
+      <dt>若不成立的影響</dt><dd>高固定成本＋鉅額資本支出下，毛利率與自由現金流顯著回落；2022 年市場評價曾 −25% 可為下行參考。</dd>
+      <dt>建議追問</dt><dd>公司對 2027–2028 AI 需求的內部情境假設與產能利用率敏感度分析？</dd>
+      <dt>來源</dt><dd>年報 Source Note、IDC 產業筆記、DIGITIMES 產業筆記（均可下鑽至原始檔）</dd>
+    </dl>
+  </div>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>承作邏輯依賴的六項假設</th><th style="width:13%">目前可信度</th><th style="width:40%">若假設不成立的影響（節錄）</th></tr></thead>
+    <tbody>
+      <tr><td><b>1. AI/HPC 需求持續強勁</b>（如上展開）</td><td>高</td><td>毛利率與自由現金流顯著回落</td></tr>
+      <tr><td><b>2. 鉅額資本支出可由營業現金流自償</b></td><td>高（連動假設 1）</td><td>外部融資需求上升、自由現金流轉弱</td></tr>
+      <tr><td><b>3. 大客戶訂單穩定、集中度風險不具體化</b></td><td>中高</td><td>年報自述大客戶需求變化「可能造成營收顯著波動」</td></tr>
+      <tr><td><b>4. 地緣政治、關稅與出口管制衝擊維持可控</b></td><td>中</td><td>合規成本上升、特定產品線受限、處罰與聲譽損害</td></tr>
+      <tr><td><b>5. ITC 專利訴訟不致產生排除令或重大財務影響</b></td><td>中（⚠ 來源矛盾未解）</td><td>對美出貨受阻（北美營收占 75–76%）、賠償／授權金支出</td></tr>
+      <tr><td><b>6. 台灣營運風險與海外擴廠執行不侵蝕信用品質</b></td><td>中高</td><td>毛利率被海外高成本產能與台灣成本上升稀釋</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>D. 待確認事項：AI 抓出的兩個重大資料衝突</h3>
+  <div class="pull key">「這是本輪 PoC 最有價值的發現之一：AI 不只摘要資料，也能標出資料衝突與需要人工裁決的地方。」</div>
+  <div class="alert red">
+    <div class="a-title">⚠ 重大待確認 #1：資本支出口徑衝突</div>
+    <div class="a-body">年報 6.1.4 載 2025 年資本支出合計 <b>2.23 兆元</b>（2,228,417,065 仟元），但合併財報現金流量表「取得不動產、廠房及設備」為 <b>1.27 兆元</b>（1,272,410,529 仟元）——相差近一倍。可能是「發生／核准基礎 vs 現金支付基礎」的口徑差異，也可能是年報表格解析錯位。<b>在人工裁決之前，所有資本支出相關推論都被標為暫定。</b></div>
+  </div>
+  <div class="alert orange">
+    <div class="a-title">⚠ 重大待確認 #2：ITC 訴訟狀態矛盾</div>
+    <div class="a-body">FY2025 財報附註載「Marlin 已於 2025 年 10–11 月<b>撤回</b> ITC 兩件調查」，但 2026-06-11 新聞報導 ITC 案<b>仍在審理</b>且初裁預計 2026 年 6 月、終裁 10 月。可能為不同案件（Longitude 案續行）或新提起之程序。<b>系統不擅自挑邊，兩個說法並陳、標註矛盾，交人工釐清案號與案件結構。</b></div>
+  </div>
+  <p>其餘待確認事項共五大類 20 餘項（解析限制複核、來源未揭露資訊、媒體可信度限制等），集中收錄於 Topic Wiki 的「07_待確認事項」頁。</p>
+
+  <h3>E. 來源可追溯：15 份 Source Notes 總覽</h3>
+  <p>每個 Output 裡的數字都能往回走三層：<b>Outputs → Topic Wiki（00～09）→ Source Note → Raw 原始檔</b>。以下為來源索引頁的總覽：</p>
+  <div class="flow" style="max-width:760px">
+    <div class="step done"><b>主管摘要</b><div class="s-sub">「2025 營收 3.81 兆」</div></div>
+    <div class="arrow">→</div>
+    <div class="step done"><b>03_財務分析</b><div class="s-sub">財務摘要表＋引用標註</div></div>
+    <div class="arrow">→</div>
+    <div class="step done"><b>Source Note</b><div class="s-sub">合併財報筆記・可引用原文＋頁碼</div></div>
+    <div class="arrow">→</div>
+    <div class="step done"><b>Raw 原始檔</b><div class="s-sub">202504_2330_AI1（85 頁 PDF）</div></div>
+  </div>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th style="width:8%">類別</th><th>Source Note</th><th style="width:10%">可信度</th><th style="width:38%">解析限制（節錄）</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="1"><b>年報</b></td><td>台積電 2025 年報｜年度營運與財務概況</td><td>高</td><td>多欄表格欄位交錯（公司債明細、比率表未重建）；⚠ capex 數字與財報衝突</td></tr>
+      <tr><td rowspan="3"><b>財報</b></td><td>2025Q4 合併財務報告（查核・無保留意見）</td><td>高</td><td>主表為掃描影像、影像判讀（已勾稽）；引用前建議與電子檔複核</td></tr>
+      <tr><td>2025Q4 個體財務報告（查核・無保留意見）</td><td>高</td><td>同上；查核報告中段與權益變動表未細讀</td></tr>
+      <tr><td>2026Q1 合併財務報告（核閱・無修正事項）</td><td>高</td><td>同上；核閱保證程度低於查核</td></tr>
+      <tr><td rowspan="7"><b>新聞</b></td><td>2026-06-04 股東會｜魏哲家談未來應用（經濟日報）</td><td>中</td><td>capex 520–560 億美元為股東提問引述，非正式口徑</td></tr>
+      <tr><td>2026-06-10 南科 A 區地上權簽約（自由電子報）</td><td>中</td><td>無土地面積與金額；後半為房市內容</td></tr>
+      <tr><td>2026-06-11 台南 22 筆土地擴廠簽約（東森／中央社）</td><td>中</td><td>政府單方發布；無面積與金額</td></tr>
+      <tr><td>2026-06-11 美國專利侵權訴訟（自由財經／轉述 Axios）</td><td>中</td><td>二手轉述、無案號；⚠ 與財報附註訴訟狀態矛盾</td></tr>
+      <tr><td>2026-06-11 專利訴訟・台積電與經濟部回應（中時）</td><td>中</td><td>未載原告與專利細節、美媒出處不具名</td></tr>
+      <tr><td>2026-06-11 市值占台股比重（台視財經／轉述瑞士 SRF）</td><td>中（偏低）</td><td>比例口徑與基準時點不明，需官方統計驗證</td></tr>
+      <tr><td>2026-06-10 10 年回測投資分析（Smart自學網）</td><td>低～中</td><td>僅存第 1 頁、發布日不明；純股價角度、授信參考價值有限（如實降級）</td></tr>
+      <tr><td rowspan="4"><b>產業</b></td><td>2026-03-24 晶圓代工產值估 +23.5%（DIGITIMES Research）</td><td>中</td><td>付費報告僅取得導言與目錄，19 頁全文未取得</td></tr>
+      <tr><td>2025-12-12 IDC 2026 趨勢預測（數位時代轉述）</td><td>中</td><td>IDC 原始報告未取得；產能口徑不明</td></tr>
+      <tr><td>2026-06-10 台遵循美出口管制（聯合新聞網）</td><td>中</td><td>「法人」未具名</td></tr>
+      <tr><td>2026-06-09 英特爾 AI 與代工布局（商傳媒）</td><td>中</td><td>記者與分析師未具名、無量化數字</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">可信度評級依維護規則：經會計師查核／核閱之財報與年報＝高；一般財經媒體＝中；二手轉述、無署名＝低，並註明轉述鏈。解析失敗的來源仍建立筆記並標「需人工補充」，不假裝讀懂。</p>
+
+  <div class="vault-cta">
+    <div>
+      <div class="v-title">會後自行探索：靜態版 Obsidian Vault</div>
+      <div class="v-desc">這裡完整呈現本輪 PoC 實際產出的資料夾與 Markdown 內容，包含 Source Notes、Topic Wiki、主管輸出與維護建議。正式產品不一定使用 Obsidian；此頁用來展示資料鏈如何被沉澱為可追溯、可更新的議題知識庫。<br><b>定位提醒：</b>Vault Explorer 展示的是<b>階段 3（成熟 Topic）</b>的實際產出——它不是完整老闆 Email 助理的全部，只是成熟 Topic 處理能力的展示；階段 1～2 如何長出這些結構，是下一階段的課題。</div>
+    </div>
+    <a class="v-btn" href="vault.html">開啟 Vault Explorer</a>
+  </div>
+</section>
+
+<!-- ====== 八、Maintenance ====== -->
+<section id="s8">
+  <span class="sec-label">SECTION 09</span>
+  <h2>Maintenance 維護建議：LLM Wiki 需要持續精進</h2>
+  <hr class="sec-divider">
+  <p class="sec-intro">資料鏈跑完後，AI 對知識庫本身做了一輪體檢，產出維護建議報告——<b>系統不只產出內容，也會提醒知識庫本身如何維護與演進</b>。重點如下：</p>
+  <div class="cards c2">
+    <div class="card">
+      <div class="c-title">建議新增的 Entity（節錄）</div>
+      <div class="c-body">分七類、標核心／次要：<br>
+        <span class="tag neutral">公司</span> 聯電、英特爾、輝達、三星電子<br>
+        <span class="tag neutral">產業</span> 晶圓代工產業（目前有筆記連到不存在的頁）<br>
+        <span class="tag neutral">技術</span> CoWoS、先進製程節點<br>
+        <span class="tag neutral">機構</span> ITC、美國商務部 BIS、國科會<br>
+        <span class="tag neutral">法律案件</span> ITC 專利侵權案（急迫性最高）<br>
+        <span class="tag neutral">地點</span> 南科｜<span class="tag neutral">概念</span> 出口管制、232 條款</div>
+    </div>
+    <div class="card">
+      <div class="c-title">建議補上的雙向連結</div>
+      <div class="c-body">修復懸空連結（多份財報筆記連到不存在的「晶圓代工」頁）；Topic 頁中高頻詞（聯電、英特爾、輝達、ITC、CoWoS、232 條款）待對應實體建立後改為雙向連結；台積電 Entity 頁的「關聯 Source」目前仍為待補。</div>
+    </div>
+    <div class="card">
+      <div class="c-title">建議拆分的 Topic</div>
+      <div class="c-body">① ITC 專利訴訟追蹤（事件型、有明確生命週期，優先）② 半導體出口管制與地緣政治追蹤（跨公司長期）③ 台積電海外擴廠與資本支出追蹤。拆分後本案改為引用，符合單一事實來源原則。</div>
+    </div>
+    <div class="card">
+      <div class="c-title">Source Note 品質欄位不一致</div>
+      <div class="c-body">reliability 欄位有的筆記只寫「高／中」、有的寫整段長句（應統一：frontmatter 只放等級，理由寫內文）；source_date 發布日與事件日語意混用；一份筆記檔名含「%」符號可能造成工具相容問題。</div>
+    </div>
+  </div>
+  <div class="alert orange">
+    <div class="a-title">結構性提醒：檔名歧義風險（擴充前必須先決定）</div>
+    <div class="a-body">Topic 內頁檔名（如 <b>00_議題首頁.md</b>）在建立第二個 Topic 時會重名，Obsidian 的雙向連結將產生歧義（台積電 Entity 頁已有一條此類連結）。<b>正式擴充多 Topic 前，需先決定命名策略</b>：內頁檔名加案件前綴，或規定跨資料夾連結一律寫完整路徑。這正是維護建議層的價值——在問題發生前提醒。</div>
+  </div>
+  <p>維護建議同時附「下一輪工作清單」，分為應優先處理（5 項，含兩項衝突裁決與電子檔複核）、可稍後處理（6 項）、暫不處理（5 項），每項標明由人工或 Agent 執行。</p>
+  <div class="alert blue">
+    <div class="a-title">維護建議與三階段的關係</div>
+    <div class="a-body">維護建議層展示的能力——發現實體、建議分類、指出結構問題——正是<b>階段 2（AI 輔助整理期）</b>需要的核心能力。本輪是在成熟 Topic 上初步展示了它，但「從未整理的 email 累積中長出 Topic」的完整過程尚未驗證。</div>
+  </div>
+</section>
+
+<!-- ====== 十、本輪證明了什麼、沒有證明什麼 ====== -->
+<section id="s8b">
+  <span class="sec-label">SECTION 10</span>
+  <h2>本輪證明了什麼、沒有證明什麼</h2>
+  <hr class="sec-divider">
+  <div class="cards c2">
+    <div class="alert green" style="margin:0">
+      <div class="a-title">✓ 本輪已證明</div>
+      <div class="a-body"><ul class="plain">
+        <li>當 Topic 已經明確時，AI 可以將分散資料編譯成<b>可追溯的資料鏈</b>（每個數字可回到原始檔）。</li>
+        <li>AI 可以產生 Source Notes、Topic Wiki、主管摘要、會議提問與維護建議。</li>
+        <li>AI 可以<b>標出資料衝突與待確認事項</b>（本輪抓到兩項重大衝突），而非只做摘要。</li>
+        <li>成果可以用展示包與 Vault Explorer 讓人<b>會後自行探索</b>。</li>
+      </ul></div>
+    </div>
+    <div class="alert orange" style="margin:0">
+      <div class="a-title">✗ 本輪尚未證明</div>
+      <div class="a-body"><ul class="plain">
+        <li>AI 能否從老闆<b>真實 email</b> 中自然發現 Topic。</li>
+        <li>AI 能否穩定判斷一封信是<b>新議題還是既有議題更新</b>。</li>
+        <li>沒有明確 Topic Type 時，系統應如何<b>逐步建立分類規則</b>。</li>
+        <li>老闆、秘書、幕僚、規劃人員各自應該如何<b>介入階段 1 與階段 2</b>。</li>
+        <li>不同導入策略下，應該<b>自然長出 Topic</b>，還是由規劃人員先客製 Topic Map。</li>
+        <li>正式<b>權限、資安、留痕</b>與日常維護流程尚未驗證。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 九、Topic Type 設計清單 ====== -->
+<section id="s9">
+  <span class="sec-label">SECTION 11</span>
+  <h2>如果換成其他主題，要先設計什麼</h2>
+  <hr class="sec-divider">
+  <p class="sec-intro">不同主題<b>不能直接套用同一份授信 00～09 頁組</b>。每種議題類型導入前，必須先完成一份「Topic Type 設計」，定義以下八件事：</p>
+  <div class="cards c4">
+    <div class="card mini"><div class="c-title">① 標準頁組</div><div class="c-body">這類議題需要哪幾頁</div></div>
+    <div class="card mini"><div class="c-title">② 常見資料來源</div><div class="c-body">信件、附件、報告類型</div></div>
+    <div class="card mini"><div class="c-title">③ Source Note 模板</div><div class="c-body">欄位與標記規則</div></div>
+    <div class="card mini"><div class="c-title">④ 議題狀態欄位</div><div class="c-body">進行中／待回覆／結案…</div></div>
+    <div class="card mini"><div class="c-title">⑤ 輸出成果格式</div><div class="c-body">老闆看什麼、多長</div></div>
+    <div class="card mini"><div class="c-title">⑥ 沉澱的 Entity 類型</div><div class="c-body">公司／人／案件／概念</div></div>
+    <div class="card mini"><div class="c-title">⑦ Topic Owner</div><div class="c-body">誰對這個議題負責</div></div>
+    <div class="card mini"><div class="c-title">⑧ 老闆回饋方式</div><div class="c-body">口頭／按鈕／秘書轉述</div></div>
+  </div>
+  <h3>三個 Topic Type 範例</h3>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th style="width:14%">設計項目</th><th>1. 授信案件 Topic（本次）</th><th>2. 資本支出 Topic</th><th>3. 重大專案／跨部門追蹤 Topic</th></tr></thead>
+    <tbody>
+      <tr><td><b>標準頁組</b></td><td>議題首頁／案件摘要／承作邏輯／財務／產業／新聞事件／風險假設／待確認／會議提問／來源索引（00～09）</td><td>議題首頁／投資緣由／金額與分期／效益假設與回收／進度里程碑／風險與待確認／決策紀錄</td><td>議題首頁／目標與範圍／時程與里程碑／各單位分工與承諾／未決事項與卡點／歷次會議結論／待辦追蹤</td></tr>
+      <tr><td><b>常見資料來源</b></td><td>財報、年報、新聞、產業研究、徵信補件</td><td>簽呈、投資評估書、報價單、廠商簡報、預算表</td><td>會議紀錄、進度報告、跨單位 email 串、口頭交辦</td></tr>
+      <tr><td><b>Source Note 重點</b></td><td>數字保留期間／單位／口徑；事實／推論分離；可信度評級</td><td>金額版本演進（最初報價→修訂）；假設效益 vs 實際</td><td>誰承諾了什麼、何時、後來有沒有做到</td></tr>
+      <tr><td><b>議題狀態欄位</b></td><td>評估中／待補件／已送審／已核決／貸後追蹤</td><td>提案中／已核准／執行中／驗收／效益追蹤</td><td>進行中／卡關／待高層裁決／結案</td></tr>
+      <tr><td><b>輸出成果</b></td><td>主管摘要、會議提問單、待確認清單</td><td>投資摘要卡、效益達成追蹤表、超支預警</td><td>一頁進度卡、卡點清單、「上次交辦回報」</td></tr>
+      <tr><td><b>Entity 類型</b></td><td>公司、產業、法律案件、政策概念</td><td>廠商、設備／技術、廠區地點</td><td>部門、人員、外部夥伴</td></tr>
+      <tr><td><b>Topic Owner</b></td><td>授信承辦／審查幕僚</td><td>提案單位＋財務幕僚</td><td>專案 PM 或主辦部門</td></tr>
+      <tr><td><b>老闆回饋方式</b></td><td>會議提問單上勾選追問項、口頭裁示由幕僚回填</td><td>摘要卡上核可／退回／要求補件</td><td>進度卡上標記「加速」「待我裁決」「結案」</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ====== 十、議題地圖初始化 ====== -->
+<section id="s10">
+  <span class="sec-label">SECTION 12</span>
+  <h2>正式導入前，不能直接接信箱；要先建立老闆的議題地圖</h2>
+  <hr class="sec-divider">
+  <div class="alert orange">
+    <div class="a-title">本節為下一階段待驗證範圍（對應階段 1～2 的「初始化做法」）</div>
+    <div class="a-body">這一段是<b>本輪尚未測試、但下一階段必須討論與測試</b>的範圍。正式導入不是把 AI 接上老闆信箱就開始跑——Topic 要先有地方可去。本節描述的「Topic Map 初始化」是<b>讓階段 1～2 加速的其中一種做法</b>（由規劃人員先盤點，即第十四節的路線 C）；另一種選擇是不預設地圖、讓 Topic 自然養成（路線 A／B）。兩者該怎麼選，正是下一階段要回答的問題。</div>
+  </div>
+  <h3>導入流程（規劃，以路線 C 為例）</h3>
+  <div class="vflow">
+    <div class="vstep todo"><b>① AI 掃描受控範圍 email</b>（限定資料夾／期間／寄件人白名單，非全信箱）</div>
+    <div class="varrow">↓</div>
+    <div class="vstep todo"><b>② 產生候選議題與 Topic Type</b>（「這看起來是 12 個議題，分屬授信／專案／資本支出三類」）</div>
+    <div class="varrow">↓</div>
+    <div class="vstep todo"><b>③ 秘書／幕僚／導入人員確認</b>（合併重複議題、刪除雜訊、調整分類）</div>
+    <div class="varrow">↓</div>
+    <div class="vstep todo"><b>④ 老闆做少量校準</b>（「這個我不管」「這兩個其實是同一件事」「這件要每週追」）</div>
+    <div class="varrow">↓</div>
+    <div class="vstep todo"><b>⑤ 建立初始 Topic Map</b>（議題地圖定稿，每個 Topic 掛上 Type、Owner、追蹤頻率）</div>
+    <div class="varrow">↓</div>
+    <div class="vstep todo"><b>⑥ 日常運作</b>：email → 候選更新 → 幕僚確認 → Topic 更新 → 老闆摘要</div>
+  </div>
+  <h3>這一步要回答的問題</h3>
+  <div class="cards c2">
+    <div class="pain"><div class="q">老闆平常管哪些類型的議題？</div></div>
+    <div class="pain"><div class="q">哪些 email 值得沉澱，哪些只是雜訊？</div></div>
+    <div class="pain"><div class="q">哪些議題需要長期追蹤，哪些是一次性？</div></div>
+    <div class="pain"><div class="q">每種 Topic Type 要有哪些欄位與頁組？</div></div>
+    <div class="pain"><div class="q">哪些摘要給老闆看，哪些只給幕僚看？</div></div>
+    <div class="pain"><div class="q">哪些議題需要提醒，哪些只要封存？</div></div>
+    <div class="pain"><div class="q">老闆偏好怎麼回饋：口頭、Teams、Email reply、按鈕、秘書轉述？</div></div>
+    <div class="pain"><div class="q">誰有權看到哪些 Topic？（權限邊界）</div></div>
+  </div>
+</section>
+
+<!-- ====== 十一、限制 ====== -->
+<section id="s11">
+  <span class="sec-label">SECTION 13</span>
+  <h2>實際落地的不合理處與限制</h2>
+  <hr class="sec-divider">
+  <p class="sec-intro">目前 PoC 可行，但落地仍需解題。以下七項是誠實盤點——每一項都有對應的解法方向，不是死路。</p>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th style="width:24%">限制</th><th>說明</th><th style="width:32%">解法方向</th></tr></thead>
+    <tbody>
+      <tr><td><b>1. 本輪先跳過 email 自動歸類</b></td><td>真正的難點是 email 進來後判斷屬於哪個 Topic——是新議題、舊議題更新、還是雜訊。本輪資料是人工放進 Topic 資料夾的。</td><td>下一輪以模擬信箱專測（見第十五節測試線 A）；採「AI 出候選＋幕僚確認」而非全自動。</td></tr>
+      <tr><td><b>2. 導入前需要 Topic Map 初始化</b></td><td>不能直接接信箱就上線；Topic 要先有地方可去——無論是自然養成（路線 A／B）還是預先初始化（路線 C）。</td><td>依第十二節流程做一輪受控掃描＋人工確認，或依第十四節選擇養成路線。</td></tr>
+      <tr><td><b>3. 不能期待老闆自己維護系統</b></td><td>老闆不應負責分類 email、建 Topic、修 Wiki——任何要老闆「操作系統」的設計都會失敗。</td><td>AI 自動整理、秘書／幕僚維持秩序、老闆只做低摩擦回饋（見第十四節路線 B）。</td></tr>
+      <tr><td><b>4. PDF／表格解析仍不穩</b></td><td>本輪實證：掃描財報需影像判讀、年報多欄表格錯位、付費內容取不到——並直接導致兩項 ⚠ 數字衝突需人工裁決。</td><td>建立專門解析 pipeline（OCR、表格重建、勾稽驗證）；解析失敗時如實標記而非硬解。</td></tr>
+      <tr><td><b>5. 來源可信度與衝突裁決不能交給 AI 自己決定</b></td><td>AI 能標出衝突（本輪抓到兩個），但「該信哪個」的裁決需要人或明確規則，否則錯誤會被固化進議題記憶。</td><td>衝突一律並陳＋標註＋進待確認清單；裁決權留給人，裁決結果回寫成規則。</td></tr>
+      <tr><td><b>6. 權限資安是正式落地前提</b></td><td>老闆 email 可能含客戶、策略、人事、授信、內部意見等敏感資料；本輪僅用公開資料，未觸及此題。</td><td>地端／私有環境部署、受控範圍白名單、Topic 層級權限、稽核軌跡——須資安單位參與設計。</td></tr>
+      <tr><td><b>7. 前台體驗還不是正式產品</b></td><td>Obsidian＋HTML 只是 PoC 載體；老闆不會開 Obsidian。</td><td>未來應是：主管摘要卡、待追蹤事項、來源下鑽、低摩擦回饋按鈕的正式介面。</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ====== 十二、四種落地模式 ====== -->
+<section id="s12">
+  <span class="sec-label">SECTION 14</span>
+  <h2>四種導入路線：Topic 要自然養成，還是先初始化？</h2>
+  <hr class="sec-divider">
+  <p class="sec-intro">三階段演化（第二節）可以用不同方式走完。四條路線的差別在於：<b>誰來推動階段 1～2、Topic 是長出來的還是先設計好的</b>。</p>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th style="width:15%">路線</th><th style="width:33%">運作方式</th><th>優點</th><th>風險／適用</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>A. 自然養成型</b></td>
+        <td>一開始不預設明確 Topic；老闆或使用者逐步累積 email、附件與筆記，AI 定期建議 Entity、Topic、分類規則與整理方式。</td>
+        <td><b>最接近原始 LLM Wiki 精神</b>——Topic 是從真實資料中長出來的。</td>
+        <td>要求使用者願意持續回饋與整理；成形速度較慢。</td>
+      </tr>
+      <tr style="background:#f4fbf9">
+        <td><b>B. 秘書／幕僚協作養成型</b><br><span class="tag ok">建議優先評估</span></td>
+        <td>AI 先整理與建議 → 秘書或幕僚協助確認、合併、拆分與維護議題 → 老闆只做低摩擦回饋。</td>
+        <td><b>最貼近高階主管現實工作方式</b>；保留自然養成精神，確認成本由幕僚吸收。</td>
+        <td>需要設計秘書／幕僚工作台與責任分工；幕僚工作量需實測。</td>
+      </tr>
+      <tr>
+        <td><b>C. 顧問／規劃人員初始化型</b></td>
+        <td>導入初期由規劃人員訪談老闆、秘書或幕僚，先盤點常見議題與管理需求，預先建立 Topic Map、Topic Type 與模板（即第十二節流程）。</td>
+        <td>起步快、展示效果好；階段 1～2 被壓縮成一次性的導入專案。</td>
+        <td>比較不像自然長出的 Wiki，預設地圖可能與老闆實際關注有落差；需要前期導入成本。</td>
+      </tr>
+      <tr>
+        <td><b>D. 成熟主題直上型</b><br><span class="tag neutral">本輪 PoC 屬此</span></td>
+        <td>直接選定高度結構化的主題（授信案件、資本支出、重大專案），先設定模板，再驗證 AI 能否穩定產出。</td>
+        <td><b>容易證明價值</b>——輸出品質直接可檢驗，本輪台積電授信 PoC 即為實證。</td>
+        <td>只能證明成熟 Topic（階段 3）的處理能力，<b>不能代表完整 email 助理流程</b>。</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p>四條路線不互斥：實務上可能是「D 先證明價值 → C 或 B 啟動日常運作 → 長期向 A 的精神收斂」。無論哪條路線，日常分工的原則不變：</p>
+  <div class="pull key">「AI 自動整理，秘書／幕僚維持秩序，老闆只做低摩擦回饋。」</div>
+</section>
+
+<!-- ====== 十三、下一階段要測什麼 ====== -->
+<section id="s13">
+  <span class="sec-label">SECTION 15</span>
+  <h2>下一階段要測什麼</h2>
+  <hr class="sec-divider">
+  <div class="alert blue">
+    <div class="a-title">下一輪不應只是再處理另一份 PDF</div>
+    <div class="a-body">階段 3 已經驗證過了，再跑一次只是重複。下一輪建議分<b>兩條測試線</b>並行：一條測「Topic 怎麼長出來」（階段 1→2），一條測「成熟 Topic 處理能否複製到其他主題」（階段 3 的可複製性）。</div>
+  </div>
+  <h3>兩條測試線</h3>
+  <div class="cards c2">
+    <div class="card accent-top">
+      <div class="c-title">測試線 A：自然累積到 Topic<span class="tag todo" style="margin-left:8px">驗證階段 1→2</span></div>
+      <div class="c-body"><ul class="plain">
+        <li>準備 <b>20 封左右模擬 email</b>（同一議題不同主旨、轉寄、附件、老闆口頭指示、混合議題、舊議題更新、新議題出現、不需沉澱的一般信件）。</li>
+        <li><b>不預先給明確 Topic</b>。</li>
+        <li>讓 AI 從 email、附件與往來紀錄中逐步建議分類、Entity、Topic 與待追事項。</li>
+        <li>測試<b>人如何確認、合併、拆分與命名</b>。</li>
+        <li>觀察從階段 1 到階段 2 的過程<b>會卡在哪裡</b>。</li>
+      </ul></div>
+    </div>
+    <div class="card accent-top">
+      <div class="c-title">測試線 B：預設 Topic Type 直接處理<span class="tag ok" style="margin-left:8px">驗證階段 3 可複製性</span></div>
+      <div class="c-body"><ul class="plain">
+        <li>先指定一個 Topic Type（例如<b>重大專案、資本支出</b>或另一件授信案件）。</li>
+        <li>測試 email／附件是否能進入固定模板。</li>
+        <li>測試能否穩定產生 Source Notes、Topic Wiki、主管摘要、待辦、會議提問。</li>
+        <li>觀察<b>階段 3 在不同主題下是否可複製</b>（本輪只證明了授信這一種）。</li>
+      </ul></div>
+    </div>
+  </div>
+  <h3>五個驗證面向（兩條測試線共用）</h3>
+  <div class="cards c3">
+    <div class="card"><div class="c-title">1. 技術驗證</div><div class="c-body">Email 解析、Topic 歸類準確率、候選更新品質、附件 pipeline（含掃描件）。</div></div>
+    <div class="card"><div class="c-title">2. 流程驗證</div><div class="c-body">候選 → 確認 → 更新 → 摘要的節奏是否跑得順；衝突與待確認的處理動線。</div></div>
+    <div class="card"><div class="c-title">3. 角色分工驗證</div><div class="c-body">AI／秘書幕僚／老闆三方的分工是否如模式 B 設想；幕僚每日確認成本是否可接受。</div></div>
+    <div class="card"><div class="c-title">4. 資安與權限設計</div><div class="c-body">受控範圍定義、敏感議題隔離、Topic 層級權限、部署環境（地端／私有）。</div></div>
+    <div class="card"><div class="c-title">5. 前台體驗設計</div><div class="c-body">主管摘要卡、待追蹤清單、來源下鑽、回饋按鈕的介面原型。</div></div>
+  </div>
+</section>
+
+<!-- ====== 十四、結語 ====== -->
+<section id="s14">
+  <span class="sec-label">SECTION 16</span>
+  <h2>結語</h2>
+  <hr class="sec-divider">
+  <div class="ending">
+    <p><span class="lead-mark">▍</span>本次 PoC 驗證的不是一個授信分析工具，而是先驗證成熟 Topic 成形後，AI 能否把分散資料編譯成可追溯、可更新、可輸出的議題記憶。</p>
+    <p><span class="lead-mark">▍</span>真正的老闆 Email 議題助理，不一定一開始就有明確主題與固定模板；它更可能需要經過原始累積、AI 輔助整理、人工確認與逐步穩定化，最後才長出可標準化處理的 Topic。</p>
+    <p><span class="lead-mark">▍</span>下一階段要討論與測試的重點，是階段 1 與階段 2 要怎麼做、由誰做，以及要自然養成 Topic，還是由秘書／幕僚／規劃人員先協助初始化。</p>
+  </div>
+  <p class="note" style="margin-top:18px">本展示包為內部 PoC 討論文件，完全離線、無外部資源。內容萃取自 Executive Decision Wiki Lab 之實際產出（Topic Wiki 00～09、主管摘要、會議提問單、維護建議，資料時點 2026-06-11）；台積電授信案僅為壓力測試案例，本頁不構成任何授信意見。</p>
+</section>
+
+</div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /layout -->
+
+<button class="totop" id="totop" title="回到頂部" aria-label="回到頂部">↑</button>
+<script src="assets/app.js"></script>
+</body>
+</html>
